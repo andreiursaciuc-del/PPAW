@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Users</title>
+    <link rel="stylesheet" href="{% static 'css/admin_custom.css' %}">
+</head>
+<body>
+<header>
+    <nav>
+        <a href="/admin/">Dashboard</a>
+        <a href="/admin/users/">Users</a>
+        <a href="/admin/documents/">Documents</a>
+        <a href="/admin/plans/">Plans</a>
+        <a href="/admin/subscriptions/">Subscriptions</a>
+    </nav>
+</header>
+
+<h1>Users</h1>
+
+<a href="/admin/users/add/" class="btn">+ Add User</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Password Hash</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for user in users %}
+        <tr>
+            <td>{{ user.id }}</td>
+            <td>{{ user.name }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.password_hash }}</td>
+            <td>
+                <a href="/admin/users/edit/{{ user.id }}/" class="edit">✏️ Edit</a>
+                <a href="/admin/users/delete/{{ user.id }}/" class="delete">🗑️ Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">No users found</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+</body>
+</html>

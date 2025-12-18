@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planuri</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f5f5; }
+        .container { max-width: 1000px; margin: 40px auto; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        h1 { color: #333; }
+        .btn-add { background: #7c3aed; color: white; padding: 10px 20px; border-radius: 4px; text-decoration: none; font-weight: 600; }
+        .btn-add:hover { background: #6d28d9; }
+        table { width: 100%; background: white; border-collapse: collapse; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        th { background: #f3f4f6; padding: 15px; text-align: left; font-weight: 600; color: #333; border-bottom: 2px solid #e5e7eb; }
+        td { padding: 12px 15px; border-bottom: 1px solid #e5e7eb; }
+        tr:hover { background: #fafafa; }
+        .actions { display: flex; gap: 10px; }
+        .btn { padding: 6px 12px; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; text-decoration: none; }
+        .btn-edit { background: #3b82f6; color: white; }
+        .btn-edit:hover { background: #2563eb; }
+        .btn-delete { background: #ef4444; color: white; }
+        .btn-delete:hover { background: #dc2626; }
+        .empty { text-align: center; padding: 40px; color: #999; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📋 Planuri de Abonament</h1>
+            <a href="{% url 'admin_add_plan' %}" class="btn-add">+ Adaugă Plan</a>
+        </div>
+
+        {% if plans %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nume</th>
+                        <th>Preț Lunar</th>
+                        <th>Preț Anual</th>
+                        <th>Durata (zile)</th>
+                        <th>Max Link-uri</th>
+                        <th>Max Stocare (MB)</th>
+                        <th>Acțiuni</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for plan in plans %}
+                        <tr>
+                            <td><strong>{{ plan.name }}</strong></td>
+                            <td>${{ plan.price_monthly }}</td>
+                            <td>${{ plan.price_yearly }}</td>
+                            <td>{{ plan.duration_days }}</td>
+                            <td>{{ plan.max_links }}</td>
+                            <td>{{ plan.max_storage_mb }}</td>
+                            <td class="actions">
+                                <a href="{% url 'admin_edit_plan' plan.id %}" class="btn btn-edit">Editează</a>
+                                <a href="{% url 'admin_delete_plan' plan.id %}" class="btn btn-delete">Șterge</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <div class="empty">
+                <p>Nu sunt planuri. <a href="{% url 'admin_add_plan' %}" style="color: #7c3aed;">Creează un plan acum</a></p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

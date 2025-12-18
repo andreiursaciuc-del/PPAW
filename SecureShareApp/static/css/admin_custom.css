@@ -1,0 +1,81 @@
+body {
+    background-color: #121212;
+    color: #f0f0f0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    color: #00b7ff;
+    border-bottom: 2px solid #00b7ff;
+    padding-bottom: 6px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background-color: #1e1e1e;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #333;
+    text-align: left;
+}
+
+th {
+    background-color: #222;
+    color: #00b7ff;
+    font-weight: 600;
+}
+
+tr:hover {
+    background-color: #2a2a2a;
+}
+
+a {
+    text-decoration: none;
+    color: #00b7ff;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+button, .btn {
+    background-color: #00b7ff;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out;
+}
+
+button:hover, .btn:hover {
+    background-color: #0099d8;
+}
+
+.actions a {
+    margin-right: 10px;
+}
+
+.actions .edit {
+    color: #00ff8f;
+}
+
+.actions .delete {
+    color: #ff4d4d;
+}
+
+.actions .edit:hover {
+    text-decoration: underline;
+}
+
+.actions .delete:hover {
+    text-decoration: underline;
+}

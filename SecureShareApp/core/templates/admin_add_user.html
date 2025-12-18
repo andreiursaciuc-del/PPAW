@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add User</title>
+    <link rel="stylesheet" href="{% static 'css/admin_custom.css' %}">
+</head>
+<body>
+<header>
+    <nav>
+        <a href="/admin/">Dashboard</a>
+        <a href="/admin/users/">Users</a>
+        <a href="/admin/documents/">Documents</a>
+        <a href="/admin/plans/">Plans</a>
+        <a href="/admin/subscriptions/">Subscriptions</a>
+    </nav>
+</header>
+
+<h1>Add User 👤</h1>
+
+<form method="POST" action="">
+    {% csrf_token %}
+    <div class="form-group">
+        <label for="name">Full Name:</label>
+        <input type="text" name="name" id="name" required>
+    </div>
+
+    <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="email" name="email" id="email" required>
+    </div>
+
+    <div class="form-group">
+        <label for="password">Password:</label>
+        <input type="password" name="password" id="password" required>
+    </div>
+
+    <button type="submit" class="btn">Save User</button>
+</form>
+
+<style>
+.form-group {
+    margin-bottom: 15px;
+}
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+input {
+    width: 100%;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #444;
+    background: #222;
+    color: #fff;
+}
+</style>
+
+</body>
+</html>
